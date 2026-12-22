@@ -36,6 +36,7 @@ internal class Program
             string choice = ReadLine;
 
             Console.WriteLine();
+            Console.Clear();
 
             switch (choice)
             {
@@ -201,7 +202,7 @@ internal class Program
     {
         Console.Write("Enter productcode: ");
         Product product;
-        string input = (Console.ReadLine() ?? "").ToUpper();
+        string input = ReadLine.ToUpper();
         if (products.TryGetValue(input, out product))
         {
             Console.WriteLine($"Found {product.ToString()}");
@@ -229,20 +230,81 @@ internal class Program
     {
         Console.Write("Enter unique productcode: ");
         Product product;
-        string inputProductId = (Console.ReadLine() ?? "").ToUpper();
-        if (products.TryGetValue(inputProductId, out product))
+        bool uniqueProductIDValid = false;
+        string inputProductId;
+        do
         {
-            Console.WriteLine($"Product with code already exist {product.ToString()}. Try again.");
+            inputProductId = ReadLine.ToUpper();
+            if (!products.TryGetValue(inputProductId, out product))
+            {
+                Console.WriteLine($"Entered unique productcode successfully.");
+                uniqueProductIDValid = true;
+            }
+            else
+            {
+                Console.WriteLine($"Product with code already exist {product.ToString()}. Try again.");
+            }
         }
-        else
+        while (uniqueProductIDValid == false);
+
+        Console.Write("Enter productname: ");
+        bool productNameValid = false;
+        string inputName;
+        do
         {
-            Console.WriteLine($"Entered unique productcode successfully.");
-
-            Console.Write("Enter productname: ");
-            string inputName = Console.ReadLine() ?? "";
-
-            
+            inputName = ReadLine;
+            if (inputName != string.Empty)
+            {
+                Console.WriteLine($"Entered productname successfully.");
+                productNameValid = true;
+            }
+            else 
+            {
+                Console.WriteLine("Invalid name entered. Try again.");
+            }
         }
+        while (productNameValid == false);
+
+        Console.Write("Enter productprice: ");
+        bool productPriceValid = false;
+        decimal inputProductPrice;
+        do
+        {
+            if (Decimal.TryParse(ReadLine, out inputProductPrice))
+            {
+                Console.WriteLine($"Entered product price successfully.");
+                productPriceValid = true;
+            }
+            else
+            {
+                Console.WriteLine("Invalid price entered. Try again.");
+            }
+        }
+        while (productPriceValid == false);
+
+        Console.Write("Enter product stock: ");
+        bool productStockValid = false;
+        int inputProductStock;
+        do
+        {
+            if (int.TryParse(ReadLine, out inputProductStock))
+            {
+                Console.WriteLine($"Entered product price successfully.");
+                productStockValid = true;
+            }
+            else
+            {
+                Console.WriteLine("Invalid price entered. Try again.");
+            }
+        }
+        while (productStockValid == false);
+
+        Product newProduct = new Product(inputProductId, inputName,  inputProductPrice, inputProductStock);
+        products[inputProductId] = newProduct;
+
+        string productAddedMessage = $"Product {newProduct.ToString()} was added";
+        logMessages.Add(productAddedMessage);
+        Console.WriteLine(productAddedMessage);
 
         // TODO:
         // Läs in produktkod.
