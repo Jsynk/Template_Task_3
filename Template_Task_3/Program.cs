@@ -416,8 +416,9 @@ internal class Program
         int price = -1;
         bool codeExists = prices.TryGetValue(code, out price);
         // TryGetValue Ändrar price till 0 om den inte existerar
-        if (codeExists == false) { 
-            price = -1; 
+        if (codeExists == false)
+        {
+            price = -1;
         }
 
         // TODO:
@@ -455,6 +456,7 @@ internal class Program
         int spotInQueue = customerQueue.ToArray().ToList().IndexOf(newCustomer);
         string customerAddedMessage = $"Customer {customerName} has been added and has the spot {spotInQueue} in queue.";
         Console.WriteLine(customerAddedMessage);
+        logMessages.Add(customerAddedMessage);
 
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
@@ -471,7 +473,19 @@ internal class Program
 
     static void ServeNextCustomer()
     {
-        Console.WriteLine("TODO: Implementera ServeNextCustomer.");
+
+        int customerQueueCount = customerQueue.Count();
+        if (customerQueueCount == 0)
+        {
+            Console.WriteLine($"Customer queue is empty");
+        }
+        else
+        {
+            Customer servedCustomer = customerQueue.Dequeue();
+            string customerServedMessage = $"Served Customer {servedCustomer}";
+            Console.WriteLine(customerServedMessage);
+            logMessages.Add(customerServedMessage);
+        }
 
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
@@ -482,7 +496,8 @@ internal class Program
 
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga: Varför passar Queue bättre än Stack för en kundkö?");
+        Console.WriteLine("Svar: För ordningen i Queue matchar en kö medan Stack(LIFO) Last in/First out har motsatt hanterings ording.");
     }
 
     static void PrintCustomerQueue()
