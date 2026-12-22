@@ -504,6 +504,21 @@ internal class Program
     {
         Console.WriteLine("=== Kundkö ===");
 
+        if (customerQueue.Count() > 0)
+        {
+            Console.WriteLine($"The customer queue is empty.");
+        }
+        else
+        {
+            int i = 0;
+            foreach (Customer customer in customerQueue) 
+            {
+                ++i;
+                Console.WriteLine($"{i}. {customer}");
+                //Console.WriteLine($"{i}. {customer.Name} ({customer.AddedAt:yyyy-MM-dd HH:mm})");
+            }
+        }
+
         // TODO:
         // Om customerQueue är tom, skriv att kön är tom.
         // Annars: loopa igenom customerQueue med en räknare.
@@ -515,8 +530,6 @@ internal class Program
         // 3. Stina (2026-05-26 10:03)
         //
         // Tips: foreach fungerar på Queue utan att ta bort elementen.
-
-        Console.WriteLine("TODO: Implementera PrintCustomerQueue.");
     }
 
     #endregion
