@@ -407,6 +407,16 @@ internal class Program
 
     static decimal GetPriceBetter(string code)
     {
+        Dictionary<string, int> prices = new Dictionary<string, int>();
+        prices["KAF"] = 15;
+        prices["TE"] = 12;
+        prices["BUL"] = 18;
+        prices["MCK"] = 35;
+        int price = -1;
+        prices.TryGetValue(code, out price);
+
+        Console.WriteLine($"Price for code \"{code}\" is {price}");
+
         // TODO:
         // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
         // Samma fyra produkter och priser som i GetPriceBad ska finnas.
@@ -418,9 +428,10 @@ internal class Program
 
         // Fråga:
         // Varför är Dictionary-lösningen bättre än många if/else-satser?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("\nFråga: Varför är Dictionary-lösningen bättre än många if/else-satser?");
+        Console.WriteLine("Svar: Det är enklare lägga till och ta bort/kommentera kod priser med mindre kod. Samt kan man dynamiskt ändra dem. Om man skulle hämta dem via ett api t.ex.");
 
-        return -1;
+        return price;
     }
 
     #endregion
