@@ -1,4 +1,5 @@
-﻿using System.Numerics;
+﻿using System.Collections;
+using System.Numerics;
 using Template_Task_3.DemoClasses;
 using Template_Task_3.Helpers;
 using Template_Task_3.StackAndHeap;
@@ -413,9 +414,11 @@ internal class Program
         prices["BUL"] = 18;
         prices["MCK"] = 35;
         int price = -1;
-        prices.TryGetValue(code, out price);
-
-        Console.WriteLine($"Price for code \"{code}\" is {price}");
+        bool codeExists = prices.TryGetValue(code, out price);
+        // TryGetValue Ändrar price till 0 om den inte existerar
+        if (codeExists == false) { 
+            price = -1; 
+        }
 
         // TODO:
         // Skriv om GetPriceBad med en lokal Dictionary istället för if/else.
@@ -444,7 +447,14 @@ internal class Program
 
     static void AddCustomerToQueue()
     {
-        Console.WriteLine("TODO: Implementera AddCustomerToQueue.");
+
+        string customerName = InputHelpers.ReadString("Enter customer name: ");
+        Customer newCustomer = new Customer(customerName);
+        customerQueue.Enqueue(newCustomer);
+
+        int spotInQueue = customerQueue.ToArray().ToList().IndexOf(newCustomer);
+        string customerAddedMessage = $"Customer {customerName} has been added and has the spot {spotInQueue} in queue.";
+        Console.WriteLine(customerAddedMessage);
 
         // TODO:
         // Läs in kundens namn (använd InputHelpers.ReadString).
@@ -455,7 +465,8 @@ internal class Program
 
         // Fråga:
         // Vad betyder FIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine($"\nFråga: Vad vetyder FIFO?");
+        Console.WriteLine("Svar: FIFO står för First-In, First Out vilket är en kö där den första som läggs till i kön är den första klar med kön.");
     }
 
     static void ServeNextCustomer()
