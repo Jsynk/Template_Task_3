@@ -258,7 +258,7 @@ internal class Program
                 Console.WriteLine($"Entered productname successfully.");
                 productNameValid = true;
             }
-            else 
+            else
             {
                 Console.WriteLine("Invalid name entered. Try again.");
             }
@@ -299,7 +299,7 @@ internal class Program
         }
         while (productStockValid == false);
 
-        Product newProduct = new Product(inputProductId, inputName,  inputProductPrice, inputProductStock);
+        Product newProduct = new Product(inputProductId, inputName, inputProductPrice, inputProductStock);
         products[inputProductId] = newProduct;
 
         string productAddedMessage = $"Product {newProduct.ToString()} was added";
@@ -325,7 +325,51 @@ internal class Program
 
     static void ChangeStock()
     {
-        Console.WriteLine("TODO: Implementera ChangeStock.");
+        Console.Write("Enter productcode: ");
+        Product product;
+        bool productIDValid = false;
+        string inputProductId;
+        do
+        {
+            inputProductId = ReadLine.ToUpper();
+            if (products.TryGetValue(inputProductId, out product) && product != null)
+            {
+                Console.WriteLine($"Product with code found {product.ToString()}.");
+                productIDValid = true;
+            }
+            else
+            {
+                Console.WriteLine($"Product does not exist try again.");
+            }
+        }
+        while (productIDValid == false);
+
+        Console.Write("Enter updated product stock: ");
+        bool productStockValid = false;
+        int inputProductStock;
+        do
+        {
+            if (int.TryParse(ReadLine, out inputProductStock))
+            {
+                Console.WriteLine($"Entered product price successfully.");
+                productStockValid = true;
+            }
+            else
+            {
+                Console.WriteLine("Invalid price entered. Try again.");
+            }
+        }
+        while (productStockValid == false);
+
+        if (product != null)
+        {
+            string changeMessage = $"Changing Product({product.Code} stock from {product.Stock} to {inputProductStock})";
+            logMessages.Add(changeMessage);
+            Console.WriteLine(changeMessage);
+            product.Stock = inputProductStock;
+            Console.WriteLine($"Product stock updated: {product}");
+        }
+
         // TODO:
         // Läs in produktkod.
         // Slå upp produkten med TryGetValue.
