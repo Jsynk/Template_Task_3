@@ -496,7 +496,7 @@ internal class Program
 
         // Fråga:
         // Varför passar Queue bättre än Stack för en kundkö?
-        Console.WriteLine("Fråga: Varför passar Queue bättre än Stack för en kundkö?");
+        Console.WriteLine("\nFråga: Varför passar Queue bättre än Stack för en kundkö?");
         Console.WriteLine("Svar: För ordningen i Queue matchar en kö medan Stack(LIFO) Last in/First out har motsatt hanterings ording.");
     }
 
@@ -573,9 +573,9 @@ internal class Program
             {
                 Console.WriteLine($"Product {product} is out of stock");
             }
-            else 
-            { 
-                string saleMessage = $"{product} was sold to {customer.Name} -> New stock {product.Stock-1}";
+            else
+            {
+                string saleMessage = $"{product} was sold to {customer.Name} -> New stock {product.Stock - 1}";
                 Console.WriteLine(saleMessage);
                 logMessages.Add(saleMessage);
                 product.Stock--;
@@ -604,13 +604,34 @@ internal class Program
 
         // Fråga:
         // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Fråga: Varför sparar vi försäljningar i en Stack?");
+        Console.WriteLine("\nFråga: Varför sparar vi försäljningar i en Stack?");
         Console.WriteLine("Svar: För Stack är Last in/First out(LIFO) och har en passande hanterings ording för försäljningar.");
     }
 
     static void UndoLastSale()
     {
-        Console.WriteLine("TODO: Implementera UndoLastSale.");
+        if (saleHistory.Count == 0)
+        {
+            Console.WriteLine($"No sales history found");
+        }
+        else
+        {
+            Sale LastSale = saleHistory.Pop();
+            Product lastSaleProduct;
+            products.TryGetValue(LastSale.ProductCode, out lastSaleProduct);
+            string lastSaleProductMessage = "";
+            if (lastSaleProduct != null)
+            {
+                lastSaleProductMessage = $"Last sale {lastSaleProduct} was returned. New Stock became {lastSaleProduct.Stock+1}";
+                lastSaleProduct.Stock++;
+            }
+            else
+            {
+                lastSaleProductMessage = $"Last sale product not found.";
+            }
+            logMessages.Add(lastSaleProductMessage);
+            Console.WriteLine(lastSaleProductMessage);
+        }
 
         // TODO:
         // Kontrollera om saleHistory är tom — skriv meddelande om den är det.
@@ -622,7 +643,8 @@ internal class Program
 
         // Fråga:
         // Vad betyder LIFO?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("\nFråga: Vad betyder LIFO?");
+        Console.WriteLine("Svar: LIFO står för Last in/First out som passar försäljningar. Stack är en sådan lista.");
     }
 
     static void ReverseTextLab()
