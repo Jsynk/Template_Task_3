@@ -171,7 +171,7 @@ internal class Program
         products["KAKAO"] = new Product("KAKAO", "Kakao", 49.90m, 15);
         products["COCONUT_OIL"] = new Product("COCONUT_OIL", "Coconut oil", 69.90m, 24);
         products["EGGS"] = new Product("EGGS", "Eggs", 59.90m, 28);
-        products["OLIVER"] = new Product("OLIVER", "Oliver", 34.90m, 12);
+        products["OLIVES"] = new Product("OLIVES", "Olives", 34.90m, 1);
         products["GREEN_PEAS"] = new Product("GREEN_PEAS", "Green Peas", 14.90m, 18);
     }
 
@@ -507,7 +507,7 @@ internal class Program
         if (customerQueue.Count() > 0)
         {
             int i = 0;
-            foreach (Customer customer in customerQueue) 
+            foreach (Customer customer in customerQueue)
             {
                 ++i;
                 Console.WriteLine($"{i}. {customer}");
@@ -542,6 +542,51 @@ internal class Program
 
     static void SellProduct()
     {
+        if (customerQueue.Count() == 0)
+        {
+            Console.WriteLine($"Customer queue is empty");
+        }
+        else
+        {
+            Customer customer = customerQueue.Peek();
+
+            Console.Write("Enter productcode: ");
+            Product product;
+            bool productIDValid = false;
+            string inputProductId;
+            do
+            {
+                inputProductId = ReadLine.ToUpper();
+                if (products.TryGetValue(inputProductId, out product) && product != null)
+                {
+                    Console.WriteLine($"Product with code found {product.ToString()}.");
+                    productIDValid = true;
+                }
+                else
+                {
+                    Console.WriteLine($"Product does not exist try again.");
+                }
+            }
+            while (productIDValid == false);
+
+            if (product.Stock <= 0)
+            {
+                Console.WriteLine($"Product {product} is out of stock");
+            }
+            else 
+            { 
+                string saleMessage = $"{product} was sold to {customer.Name} -> New stock {product.Stock-1}";
+                Console.WriteLine(saleMessage);
+                logMessages.Add(saleMessage);
+                product.Stock--;
+                Sale sale = new Sale(product.Code, product.Name, product.Price, customer.Name);
+                saleHistory.Push(sale);
+
+            }
+            // Extra ta bort kund för att visa jag kan och då en bättre implementation fanns inte som t.ex. Customer.CartItems = List<CartItem> | CartItem med props Product, Quantity
+            customerQueue.Dequeue();
+        }
+
         // TODO:
         // Kontrollera om customerQueue är tom — skriv meddelande om den är det.
         // Använd Peek för att se vilken kund som står först (utan att ta bort dem).
@@ -557,11 +602,10 @@ internal class Program
         // Bestäm om kunden ska tas bort från kön efter köp eller inte.
         // Motivera ditt val i kommentar.
 
-        Console.WriteLine("TODO: Implementera SellProduct.");
-
         // Fråga:
         // Varför sparar vi försäljningar i en Stack?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga: Varför sparar vi försäljningar i en Stack?");
+        Console.WriteLine("Svar: För Stack är Last in/First out(LIFO) och har en passande hanterings ording för försäljningar.");
     }
 
     static void UndoLastSale()
