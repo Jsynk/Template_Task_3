@@ -506,10 +506,6 @@ internal class Program
 
         if (customerQueue.Count() > 0)
         {
-            Console.WriteLine($"The customer queue is empty.");
-        }
-        else
-        {
             int i = 0;
             foreach (Customer customer in customerQueue) 
             {
@@ -517,6 +513,10 @@ internal class Program
                 Console.WriteLine($"{i}. {customer}");
                 //Console.WriteLine($"{i}. {customer.Name} ({customer.AddedAt:yyyy-MM-dd HH:mm})");
             }
+        }
+        else
+        {
+            Console.WriteLine($"The customer queue is empty.");
         }
 
         // TODO:
