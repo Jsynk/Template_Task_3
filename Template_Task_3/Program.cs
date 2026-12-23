@@ -622,7 +622,7 @@ internal class Program
             string lastSaleProductMessage = "";
             if (lastSaleProduct != null)
             {
-                lastSaleProductMessage = $"Last sale {lastSaleProduct} was returned. New Stock became {lastSaleProduct.Stock+1}";
+                lastSaleProductMessage = $"Last sale {lastSaleProduct} was returned. New Stock became {lastSaleProduct.Stock + 1}";
                 lastSaleProduct.Stock++;
             }
             else
@@ -650,7 +650,15 @@ internal class Program
     static void ReverseTextLab()
     {
         Console.WriteLine("=== Stack-labb: vänd text ===");
-        Console.WriteLine("TODO: Implementera ReverseTextLab.");
+        string text = InputHelpers.ReadString($"Enter text to reverse: ");
+        Console.Write("Reversed text: ");
+        //string reversedText = new string(text.Reverse().ToArray());
+        //Console.WriteLine(reversedText);
+        Stack reversedText = new Stack(text.ToList());
+        foreach (var letter in reversedText)
+        {
+            Console.Write(letter);
+        }
 
         // TODO:
         // Läs in en text från användaren.
