@@ -676,16 +676,26 @@ internal class Program
     static void PrintLog()
     {
         Console.WriteLine("=== Logg ===");
+        if (logMessages.Count == 0)
+        {
+            Console.WriteLine($"No logmessages found.");
+        }
+        else
+        { 
+            foreach (string logMessage in logMessages)
+            {
+                Console.WriteLine(logMessage);
+            }
+        }
 
         // TODO:
         // Om logMessages är tom, skriv "Inga loggmeddelanden finns."
         // Annars: loopa igenom logMessages och skriv ut varje meddelande.
 
-        Console.WriteLine("TODO: Implementera PrintLog.");
-
         // Fråga:
         // Varför passar List bra för loggmeddelanden?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("\nFråga: Varför passar List bra för loggmeddelanden");
+        Console.WriteLine("Svar: För man dynamiskt lägger till fler meddelanden och kan ta bort dem när är loggade. Samt om loggen var ett objekt så skulle man kunna sortera efter tidsstämpel.");
     }
 
     static void ListLab()
