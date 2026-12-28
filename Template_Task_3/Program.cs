@@ -774,6 +774,15 @@ internal class Program
         Console.WriteLine("=== Array-labb ===");
 
         string[] weekdays = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag"];
+        for (int i = 0; i < weekdays.Length; i++)
+        {
+            Console.WriteLine($"Veckodag {i + 1} av {weekdays.Length}. {weekdays[i]}");
+        }
+
+        foreach (var day in weekdays)
+        {
+            Console.WriteLine($"Foreach loop: {day}");
+        }
 
         // TODO:
         // Skriv ut alla veckodagar med en for-loop.
@@ -782,19 +791,20 @@ internal class Program
         // TODO:
         // Skriv ut alla veckodagar med foreach.
 
-        Console.WriteLine("TODO: Implementera utskrifter i ArrayLab.");
-
         // Fråga 1:
-        // När passar en array bättre än en List?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        // v
+        Console.WriteLine("Fråga 1: När passar en array bättre än en List?");
+        Console.WriteLine("Svar 1: När en lista är constant och inte behöver ändras i mängd.");
 
         // Fråga 2:
         // Vad händer om du försöker skriva weekdays[5]?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga 2: Vad händer om du försöker skriva weekdays[5]?");
+        Console.WriteLine("Svar 2: Programmet skulle slänga ut en expection som säger att den inte kan läsa värdet 5 in arrayen. 0-4 funkar i detta fall.");
 
         // Fråga 3:
         // Varför måste arrayens storlek anges från början?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga 3: Varför måste arrayens storlek anges från början?");
+        Console.WriteLine("Svar 3: För att säga till datorn hur mycket minne ska allokeras till denna lista av referens.");
     }
 
     #endregion
