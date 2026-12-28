@@ -681,7 +681,7 @@ internal class Program
             Console.WriteLine($"No logmessages found.");
         }
         else
-        { 
+        {
             foreach (string logMessage in logMessages)
             {
                 Console.WriteLine(logMessage);
@@ -724,25 +724,36 @@ internal class Program
         shoppingList.Remove("Smör");
         PrintListInfo(shoppingList, "Efter Remove");
 
+        List<string> extraShoppingList = new() { "Yogurt", "Gröna bönor", "Jordgubbar", "Ägg" };
+        foreach (var item in extraShoppingList)
+        {
+            shoppingList.Add(item);
+            PrintListInfo(shoppingList, $"Efter {item}");
+        }
+
         // TODO:
         // Lägg till minst 4 egna varor med en loop.
         // Skriv ut hela listan.
 
         // Fråga 1:
         // Vad betyder Count?
-        Console.WriteLine("Svar 1: TODO - skriv ditt svar här");
+        Console.WriteLine("\nFråga 1: Vad betyder Count?");
+        Console.WriteLine("Svar 1: Count är hur många referenser finns i listan.");
 
         // Fråga 2:
         // Vad betyder Capacity?
-        Console.WriteLine("Svar 2: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga 2: Vad betyder Capacity?");
+        Console.WriteLine("Svar 2: Capacity är hur mycket internt minne har allokerats för listan. Alltid högre eller lika med listans count.");
 
         // Fråga 3:
         // Varför ökar inte Capacity med exakt 1 varje gång?
-        Console.WriteLine("Svar 3: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga 3: Varför ökar inte Capacity med exakt 1 varje gång?");
+        Console.WriteLine("Svar 3: För att optimera prestanda och minnesallokeringar. Den behöver en ytterligare pekare vart den fortsätter i listan vid fallet att inte fanns ledigt minne precis efter sista raden.");
 
         // Fråga 4:
         // Minskar Capacity automatiskt när element tas bort?
-        Console.WriteLine("Svar 4: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga 4: Minskar Capacity automatiskt när element tas bort?");
+        Console.WriteLine("Svar 4: Nej, den allokerar bara om man kör list.Capacity = list.Count; eller listTrimExcess() om det passar prestanda och minnesoptimering kraven från funktionerna.");
     }
 
     static void PrintListInfo(List<string> list, string message)
