@@ -804,7 +804,7 @@ internal class Program
         // Fråga 3:
         // Varför måste arrayens storlek anges från början?
         Console.WriteLine("Fråga 3: Varför måste arrayens storlek anges från början?");
-        Console.WriteLine("Svar 3: För att säga till datorn hur mycket minne ska allokeras till denna lista av referens.");
+        Console.WriteLine("Svar 3: För att säga till datorn hur mycket minne ska allokeras till denna lista av referenser.");
     }
 
     #endregion
@@ -819,13 +819,11 @@ internal class Program
     {
         Console.WriteLine("=== Dictionary-labb: räkna ord ===");
 
-        Console.WriteLine("Skriv en mening:");
-        string text = ReadLine;
+        string text = InputHelpers.ReadString("Skriv en mening: ");
 
-        //ToDo: Skriv koden för CountWords
         Dictionary<string, int> wordCounts = CountWords(text);
 
-        Console.WriteLine("Resultat:");
+        Console.WriteLine($"Resultat: {wordCounts.Count} unika ord totalt");
 
         foreach (KeyValuePair<string, int> pair in wordCounts)
         {
@@ -834,12 +832,28 @@ internal class Program
 
         // Fråga:
         // Varför passar Dictionary bra när vi ska räkna ord?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga: Varför passar Dictionary bra när vi ska räkna ord?");
+        Console.WriteLine("Svar: För att nyckel måste vara unik i dictionary. Vilket gör att man kan ha ord som nyckel för att urskilja unika ord.");
     }
 
     static Dictionary<string, int> CountWords(string text)
     {
         Dictionary<string, int> wordCounts = new Dictionary<string, int>();
+
+        string[] words = text.Split(new[] { ' ', '.', '!', '?', ':', ';' }, StringSplitOptions.RemoveEmptyEntries);
+
+        for (int i = 0; i < words.Length; i++)
+        {
+            string word = words[i].ToLower();
+            if (wordCounts.ContainsKey(word))
+            {
+                wordCounts[word] = wordCounts[word] + 1;
+            }
+            else 
+            {
+                wordCounts[word] = 1;
+            }
+        }
 
         // TODO:
         // Dela upp text i ord med string.Split.
@@ -854,7 +868,8 @@ internal class Program
 
         // Fråga:
         // Vad är nyckeln och vad är värdet i wordCounts?
-        Console.WriteLine("Svar: TODO - skriv ditt svar här");
+        Console.WriteLine("Fråga: Vad är nyckeln och vad är värdet i wordCounts?");
+        Console.WriteLine("Svar: Nycklen är ordet i små bokstäver för göra den case-insensitive och värdet är antal gånger ordet hittats.");
 
         return wordCounts;
     }
